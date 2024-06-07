@@ -3,7 +3,7 @@
 This tutorial is for the 4 Digit 7 Segment display with the TM1637 chip backpack, which condenses the pins down to two digital pins (plus 5V and GND).
 
 
-<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/7Seg/7Seg.jpg">
+<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/7Seg/7seg.jpg">
 
 ## Wiring
 
