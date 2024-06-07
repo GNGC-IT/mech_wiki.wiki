@@ -14,7 +14,7 @@ Wiring up a pot is fairly simple:
 
 
         
-<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/Button/pot_wiring.png">
+<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/Potentiometer/pot_wiring.png">
 
 ## Code
 
