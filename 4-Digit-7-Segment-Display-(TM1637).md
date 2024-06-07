@@ -7,79 +7,114 @@ This tutorial is for the 4 Digit 7 Segment display with the TM1637 chip backpack
 
 ## Wiring
 
-When wiring up a HC-SR04 there are a few elements to note:
+Thankfully the wiring for these is incredibly simple. You can just connect the voltage and ground pins, and then the other two pins to digital pins of your choice. Here, they are connected as : Clock - Pin 2, DIO - Pin 3
 
-- With less than 5v, the sensor won't work, so you need to ensure you're supplying 5v to the voltage pin.
-
-- The rest of the wiring is fairly simple, and you can use any pins to connect the Echo and Trigger pins.
-
-<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/Ultrasonic/US_wiring.png">
-        
+<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/7Seg/7Seg_wiring.png">
 
 ## Code
 
-The easiest way to use this sensor is by using the [HCSR04 library by Martinsos](https://github.com/Martinsos/arduino-lib-hc-sr04)
+This component requires a library to use, so you will need to download the library first to use it. [Here is the library's documentation.](https://github.com/avishorp/TM1637)
 
-I do not recommend using this sensor without a library, but there are some instances, like in TinkerCAD, where importing libraries is not an option. I've provided code that works without a library further below if you need it.
+This example code moves and gives examples of various different ways to use the display, going from simple to complex. Check the comments next to each.
 
-**Using the HC-SR04 Library** - Simply reading values from the ultrasonic sensor.
-
-```c++
-#include <HCSR04.h>
-
-// Initialize sensor that uses digital pins 13 and 12.
-const byte triggerPin = 13;
-const byte echoPin = 12;
-UltraSonicDistanceSensor distanceSensor(triggerPin, echoPin);
-
-void setup () {
-    Serial.begin(9600);  // We initialize serial connection so that we could print values from sensor.
-}
-
-void loop () {
-    // Every 500 miliseconds, do a measurement using the sensor and print the distance in centimeters.
-    float distance = distanceSensor.measureDistanceCm();
-    Serial.println(distance);
-    delay(500);
-}
-```
-
-
-**Without using a library** - Hopefully you can see why I don't recommend it!
+**Full Example Code** - Demonstrates a range of abilities of the library and component.
 
 ```c++
-/*
-  Ultrasonic Sensor HC-SR04 and Arduino Tutorial
+// Include the library
+#include <TM1637Display.h>
 
-  by Dejan Nedelkovski,
-  www.HowToMechatronics.com
+// Define the connections pins
+#define CLK 2
+#define DIO 3
 
-*/
-// defines pins numbers
-const int trigPin = 13;
-const int echoPin = 12;
-// defines variables
-long duration;
-int distance;
+// Create a display object of type TM1637Display
+TM1637Display display = TM1637Display(CLK, DIO);
+
+// Create an array that turns all segments ON
+const uint8_t allON[] = {0xff, 0xff, 0xff, 0xff};
+
+// Create an array that turns all segments OFF
+const uint8_t allOFF[] = {0x00, 0x00, 0x00, 0x00};
+
+// Create an array that sets individual segments per digit to display the word "dOnE"
+const uint8_t done[] = {
+  SEG_B | SEG_C | SEG_D | SEG_E | SEG_G,           // d
+  SEG_A | SEG_B | SEG_C | SEG_D | SEG_E | SEG_F,   // O
+  SEG_C | SEG_E | SEG_G,                           // n
+  SEG_A | SEG_D | SEG_E | SEG_F | SEG_G            // E
+};
+
+// Create degree celsius symbol
+const uint8_t celsius[] = {
+  SEG_A | SEG_B | SEG_F | SEG_G,  // Degree symbol
+  SEG_A | SEG_D | SEG_E | SEG_F   // C
+};
+
 void setup() {
-  pinMode(trigPin, OUTPUT); // Sets the trigPin as an Output
-  pinMode(echoPin, INPUT); // Sets the echoPin as an Input
-  Serial.begin(9600); // Starts the serial communication
+
 }
+
 void loop() {
-  // Clears the trigPin
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  // Sets the trigPin on HIGH state for 10 micro seconds
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-  // Reads the echoPin, returns the sound wave travel time in microseconds
-  duration = pulseIn(echoPin, HIGH);
-  // Calculating the distance
-  distance = duration * 0.034 / 2;
-  // Prints the distance on the Serial Monitor
-  Serial.print("Distance: ");
-  Serial.println(distance);
+	// Set the brightness to 5 (0=dimmest 7=brightest)
+	display.setBrightness(5);
+
+	// Set all segments ON
+	display.setSegments(allON);
+
+	delay(2000);
+	display.clear();
+
+	// Show counter 0-9
+	int i;
+	for (i = 0; i < 10; i++) {
+		display.showNumberDec(i);
+		delay(50);
+	}
+
+	delay(2000);
+	display.clear();
+
+	display.showNumberDec(-12);			// Prints _-12
+	delay(2000);
+	display.clear();
+	
+	display.showNumberDec(-999);		// Prints -999
+	delay(2000);
+	display.clear();
+	
+	display.showNumberDec(31, false);	// Prints __31
+	delay(2000);
+	display.clear();
+	
+	display.showNumberDec(31, true);	// Prints 0031
+	delay(2000);
+	display.clear();
+	
+	display.showNumberDec(14, false, 2, 1);	// Prints _14_
+	delay(2000);
+	display.clear();
+	
+	display.showNumberDec(-5, false, 3, 0);	// Prints _-5_
+	delay(2000);
+	display.clear();
+
+	// Prints 12:34
+	display.showNumberDecEx(1234, 0b11100000, false, 4, 0);
+
+	delay(2000);
+	display.clear();
+
+	// Prints 15°C
+	int temperature = 15;
+	display.showNumberDec(temperature, false, 2, 0);
+	display.setSegments(celsius, 2, 2);
+
+	delay(2000);
+	display.clear();
+	
+	// Prints dOnE
+	display.setSegments(done);
+
+	while(1);
 }
 ```
