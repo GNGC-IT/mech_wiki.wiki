@@ -1,5 +1,5 @@
 LED stands for Light Emitting Diode, and they are the most common type of light, and probably the most basic output for an electronic system.
-
+![LED](https://github.com/GNGC-IT/mech_wiki/blob/main/Images/LED/led.png)
 
 ## Wiring
 
@@ -12,7 +12,7 @@ When wiring up an LED there are a few elements to note:
     - The shorter led is the cathode, and should be connected to ground
     - The Anode side has a notch in the circle of the LEDs head
         
-![led wiring'.png](Images/led_wiring.png)
+<img src="https://github.com/GNGC-IT/mech_wiki/blob/main/Images/LED/led_wiring.png" width="700px">
         
 
 ## Code
