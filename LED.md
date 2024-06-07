@@ -1,7 +1,4 @@
-# LED
-
 LED stands for Light Emitting Diode, and they are the most common type of light, and probably the most basic output for an electronic system.
-
 
 
 ## Wiring
